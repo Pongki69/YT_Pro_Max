@@ -32,7 +32,7 @@ A Tampermonkey userscript that automatically upgrades YouTube thumbnails, channe
 
 1. Make sure Tampermonkey is installed in your browser
 2. Click the raw file link:  
-   [`youtube-maxres-everything.user.js`](https://raw.githubusercontent.com/YOUR_USERNAME/youtube-maxres-userscript/main/youtube-maxres-everything.user.js)
+   [`youtube-maxres-everything.user.js`](https://raw.githubusercontent.com/Pongki69/youtube-thumbnail-enhancer/main/youtube-maxres-everything.user.js)
 3. Tampermonkey will detect the `.user.js` file and show an install prompt
 4. Click **Install**
 
