@@ -1,123 +1,165 @@
-# YT Pro Max
+<p align="center">
+  <img src="assets/banner.svg" alt="YT Pro Max" width="100%">
+</p>
 
-A Tampermonkey userscript that makes YouTube look its best automatically:
+<p align="center">
+  <a href="https://raw.githubusercontent.com/Pongki69/youtube-thumbnail-enhancer/main/yt-pro-max.user.js"><img src="https://img.shields.io/badge/Install-YT%20Pro%20Max-FF0000?style=for-the-badge&logo=tampermonkey&logoColor=white" alt="Install YT Pro Max"></a>
+  <a href="https://www.youtube.com/@Pongki22/videos"><img src="https://img.shields.io/badge/YouTube-@Pongki22-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube channel @Pongki22"></a>
+</p>
 
-- **Max-resolution images**: thumbnails, channel avatars, banners and other images are upgraded to the highest resolution available.
-- **Max playback quality**: regular videos and **YouTube Shorts** are switched to the highest quality available (up to 8K) as soon as they play.
-- **Ads are skipped**: ad images and ad playback are left alone.
+<p align="center">
+  <img src="https://img.shields.io/badge/version-7.0-red?style=flat-square" alt="Version 7.0">
+  <img src="https://img.shields.io/badge/Tampermonkey-supported-00485B?style=flat-square&logo=tampermonkey&logoColor=white" alt="Tampermonkey">
+  <img src="https://img.shields.io/badge/Violentmonkey-supported-1E8E3E?style=flat-square" alt="Violentmonkey">
+  <img src="https://img.shields.io/badge/JavaScript-userscript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT license">
+</p>
+
+<p align="center">
+  A userscript that makes YouTube look its best automatically.
+</p>
 
 ---
 
-## Features
+## ✨ Features at a glance
 
-### 🖼️ Max-res images
+| | Feature | What it does |
+|:---:|---|---|
+| 🖼️ | **Max-res thumbnails** | Every video and Shorts thumbnail is upgraded to `maxresdefault.jpg` |
+| 👤 | **Full-size avatars and banners** | Channel avatars, banners and post images load at original size |
+| 🎬 | **Max video quality** | Videos play at the highest quality available, up to **8K** |
+| 📱 | **Shorts support** | Every Short you swipe to plays at max quality |
+| 🚫 | **Ads left alone** | Ad images and ad playback are never touched |
+| ⚡ | **Lightweight** | No dependencies, no data sent anywhere |
+
+---
+
+## 🖼️ Max-res images
 
 | Asset | Upgraded to |
 |---|---|
-| Video and Shorts thumbnails (`hqdefault`, `mqdefault`, `hq720`, `sddefault`, `oar2`, …) | `maxresdefault.jpg` |
-| Channel avatars, banners, post images (`yt3.ggpht.com` / `googleusercontent.com`) | Original full size (`s0`) |
-| Cropped banners (`fcrop64`) | `w2560` width |
+| 🎞️ Video and Shorts thumbnails (`hqdefault`, `mqdefault`, `hq720`, `sddefault`, `oar2`, …) | `maxresdefault.jpg` |
+| 👤 Channel avatars, banners, post images (`yt3.ggpht.com` / `googleusercontent.com`) | Original full size (`s0`) |
+| 🏞️ Cropped banners (`fcrop64`) | `w2560` width |
 
-- Before a thumbnail is swapped, the script checks that `maxresdefault.jpg` actually exists. If it doesn't, the original thumbnail stays, so you never get a broken gray placeholder.
-- Results are cached per video, so each thumbnail is only checked once.
-- Images inside ad containers or from ad domains (`doubleclick`, `googlesyndication`, …) are never touched.
+- ✅ Before a thumbnail is swapped, the script checks that `maxresdefault.jpg` actually exists. If it doesn't, the original stays, so you never get a broken gray placeholder.
+- 💾 Results are cached per video, so each thumbnail is only checked once.
+- 🚫 Images inside ad containers or from ad domains (`doubleclick`, `googlesyndication`, …) are skipped.
 
-### 🎬 Max video quality (videos and Shorts)
+## 🎬 Max video quality (videos and Shorts)
 
-- Picks the best quality the video offers, in this order: `8K → 4K → 1440p → 1080p → 720p → 480p → …`
-- Works on the watch page, the miniplayer, and the **Shorts** player.
-- Applies the quality again if YouTube lowers it, after an ad finishes, and on every new Short you swipe to.
-- Does nothing while an ad is playing.
+Picks the best quality the video offers, in this order:
 
-### ⚡ Built for YouTube's single-page app
+<p align="center">
+  <img src="https://img.shields.io/badge/8K-highres-B00020?style=flat-square" alt="8K">
+  <img src="https://img.shields.io/badge/4K-2160p-D32F2F?style=flat-square" alt="4K">
+  <img src="https://img.shields.io/badge/QHD-1440p-E53935?style=flat-square" alt="1440p">
+  <img src="https://img.shields.io/badge/FHD-1080p-F4511E?style=flat-square" alt="1080p">
+  <img src="https://img.shields.io/badge/HD-720p-FB8C00?style=flat-square" alt="720p">
+  <img src="https://img.shields.io/badge/SD-480p%20and%20below-757575?style=flat-square" alt="480p and below">
+</p>
 
-- Runs at `document-start`.
-- A `MutationObserver` catches new images and players as you scroll or navigate.
-- Listens for `yt-navigate-finish` and checks again periodically, so Shorts swipes are covered.
-- No dependencies and no data sent anywhere: the only extra request is the `maxresdefault.jpg` check to YouTube's own image server.
+- 📺 Works on the watch page, the miniplayer and the **Shorts** player.
+- 🔁 Applies the quality again if YouTube lowers it, after an ad finishes, and on every new Short.
+- ⏸️ Does nothing while an ad is playing.
+
+## ⚡ Built for YouTube's single-page app
+
+- 🚀 Runs at `document-start`.
+- 👀 A `MutationObserver` catches new images and players as you scroll or navigate.
+- 🧭 Listens for `yt-navigate-finish` and checks again periodically, so Shorts swipes are covered.
+- 🔒 The only extra request is the `maxresdefault.jpg` check to YouTube's own image server.
 
 ---
 
-## Installation
+## 📥 Installation
 
-### Requirements
+### 1. Get a userscript manager
 
-A browser extension that runs userscripts:
-- [Tampermonkey](https://www.tampermonkey.net/) (recommended for Chrome, Firefox, Edge and Safari)
-- [Violentmonkey](https://violentmonkey.github.io/) (open-source alternative)
+| | Extension | |
+|:---:|---|---|
+| <img src="https://img.shields.io/badge/-Tampermonkey-00485B?style=flat-square&logo=tampermonkey&logoColor=white" alt="Tampermonkey"> | [Tampermonkey](https://www.tampermonkey.net/) | ⭐ Recommended (Chrome, Firefox, Edge, Safari) |
+| <img src="https://img.shields.io/badge/-Violentmonkey-1E8E3E?style=flat-square" alt="Violentmonkey"> | [Violentmonkey](https://violentmonkey.github.io/) | Open-source alternative |
 
-### Option A: One-click install (easiest)
+### 2. Install the script
 
-1. Make sure Tampermonkey is installed.
-2. Open the raw script:
-   [`yt-pro-max.user.js`](https://raw.githubusercontent.com/Pongki69/youtube-thumbnail-enhancer/main/yt-pro-max.user.js)
-3. Tampermonkey detects the `.user.js` file and shows an install prompt.
-4. Click **Install**.
+**🖱️ Option A: One-click install (easiest)**
 
-Tampermonkey will then check this repo for new versions automatically.
+1. Click the button:
 
-### Option B: Manual install
+   <a href="https://raw.githubusercontent.com/Pongki69/youtube-thumbnail-enhancer/main/yt-pro-max.user.js"><img src="https://img.shields.io/badge/Install-YT%20Pro%20Max-FF0000?style=for-the-badge&logo=tampermonkey&logoColor=white" alt="Install YT Pro Max"></a>
+
+2. Tampermonkey shows an install prompt.
+3. Click **Install**. Tampermonkey will then check this repo for updates automatically. 🔄
+
+**📋 Option B: Manual install**
 
 1. Open Tampermonkey → Dashboard → **+** (New Script).
 2. Delete the default template.
-3. Paste the contents of `yt-pro-max.user.js`.
+3. Paste the contents of [`yt-pro-max.user.js`](yt-pro-max.user.js).
 4. Press **Ctrl+S** to save.
-
-> **Upgrading from "YouTube MaxRes Everything"?** Disable or delete the old script in the Tampermonkey Dashboard so the two don't run at the same time.
 
 ---
 
-## How it works
+## 🔧 How it works
 
 ```
-Image added or changed on the page
+🖼️ Image added or changed on the page
         ↓
-Ad image? ──yes──► leave it alone
+Ad image? ──yes──► 🚫 leave it alone
         ↓ no
 Avatar or banner ──► rewrite URL to full size (s0)
 Thumbnail ─────────► check that maxresdefault.jpg exists
-                        ├─ exists  → swap every matching thumbnail on the page
-                        └─ missing → keep the original
+                        ├─ ✅ exists  → swap every matching thumbnail on the page
+                        └─ ❌ missing → keep the original
 
-Video or Short starts playing / buffering
+🎬 Video or Short starts playing / buffering
         ↓
-Ad playing? ──yes──► wait
+Ad playing? ──yes──► ⏸️ wait
         ↓ no
 Read available quality levels → set the highest one
 ```
 
 ---
 
-## Compatibility
+## 🌐 Compatibility
 
 | Browser | Status |
-|---|---|
-| Chrome | ✅ Works |
-| Firefox | ✅ Works |
-| Edge | ✅ Works |
-| Safari | ✅ Works (with Tampermonkey) |
+|---|:---:|
+| <img src="https://img.shields.io/badge/-Chrome-4285F4?style=flat-square&logo=googlechrome&logoColor=white" alt="Chrome"> | ✅ |
+| <img src="https://img.shields.io/badge/-Firefox-FF7139?style=flat-square&logo=firefoxbrowser&logoColor=white" alt="Firefox"> | ✅ |
+| <img src="https://img.shields.io/badge/-Edge-0078D7?style=flat-square&logo=microsoftedge&logoColor=white" alt="Edge"> | ✅ |
+| <img src="https://img.shields.io/badge/-Safari-006CFF?style=flat-square&logo=safari&logoColor=white" alt="Safari"> | ✅ (with Tampermonkey) |
 
-> Max quality is limited by what the video was uploaded in and what your connection and screen can handle. If a video has no 4K version, you get the best one it has.
+> ℹ️ Max quality is limited by what the video was uploaded in and what your connection and screen can handle. If a video has no 4K version, you get the best one it has.
 
 ---
 
-## Changelog
+## 📝 Changelog
 
-### v7.0: YT Pro Max
-- Renamed from **YouTube MaxRes Everything** to **YT Pro Max**.
-- **New:** automatically sets the highest playback quality on videos and Shorts.
-- **New:** ad images and ad playback are left alone.
-- Upgrades every Google-hosted YouTube image (avatars, banners, posts), not just thumbnails.
-- Checks that the max-res thumbnail exists before swapping, instead of falling back after an error.
-- Supports more thumbnail types (`sddefault`, `oar2`, `oardefault`, WebP).
-- Runs on all YouTube subdomains, including `m.youtube.com`.
-- Adds auto-update URLs for Tampermonkey.
+### 🔥 v7.0: YT Pro Max
+- 🏷️ Renamed from **YouTube MaxRes Everything** to **YT Pro Max**.
+- 🆕 Automatically sets the highest playback quality on videos and Shorts.
+- 🆕 Ad images and ad playback are left alone.
+- 🖼️ Upgrades every Google-hosted YouTube image (avatars, banners, posts), not just thumbnails.
+- ✅ Checks that the max-res thumbnail exists before swapping.
+- 🎞️ Supports more thumbnail types (`sddefault`, `oar2`, `oardefault`, WebP).
+- 📱 Runs on all YouTube subdomains, including `m.youtube.com`.
+- 🔄 Adds auto-update URLs for Tampermonkey.
 
 ### v6.0
 - First release: max-res thumbnails and avatars with fallback.
 
 ---
 
-## License
+## 📺 Creator
+
+Made by **Pongki**. Check out the channel for more:
+
+<a href="https://www.youtube.com/@Pongki22/videos"><img src="https://img.shields.io/badge/Watch%20on%20YouTube-@Pongki22-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch @Pongki22 on YouTube"></a>
+
+---
+
+## 📄 License
 
 MIT: free to use, modify and share.
