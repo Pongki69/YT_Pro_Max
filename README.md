@@ -1,66 +1,90 @@
-# YouTube MaxRes Everything
+# YT Pro Max
 
-A Tampermonkey userscript that automatically upgrades YouTube thumbnails, channel avatars, and other images to the highest available resolution — with a smart fallback if the max-res version doesn't exist.
+A Tampermonkey userscript that makes YouTube look its best automatically:
+
+- **Max-resolution images**: thumbnails, channel avatars, banners and other images are upgraded to the highest resolution available.
+- **Max playback quality**: regular videos and **YouTube Shorts** are switched to the highest quality available (up to 8K) as soon as they play.
+- **Ads are skipped**: ad images and ad playback are left alone.
 
 ---
 
-## What It Does
+## Features
 
-| Asset | Upgraded To |
+### 🖼️ Max-res images
+
+| Asset | Upgraded to |
 |---|---|
-| Video thumbnails | `maxresdefault.jpg` (falls back to `hqdefault.jpg`) |
-| Channel avatars | `s1080` resolution |
-| Other `yt3.ggpht.com` images | `s1080` resolution |
+| Video and Shorts thumbnails (`hqdefault`, `mqdefault`, `hq720`, `sddefault`, `oar2`, …) | `maxresdefault.jpg` |
+| Channel avatars, banners, post images (`yt3.ggpht.com` / `googleusercontent.com`) | Original full size (`s0`) |
+| Cropped banners (`fcrop64`) | `w2560` width |
 
-- Works on dynamically loaded content (infinite scroll, lazy loading)
-- Uses a `MutationObserver` to catch images added after page load
-- Automatically falls back to `hqdefault.jpg` if `maxresdefault.jpg` is missing
-- Zero dependencies, no external requests
+- Before a thumbnail is swapped, the script checks that `maxresdefault.jpg` actually exists. If it doesn't, the original thumbnail stays, so you never get a broken gray placeholder.
+- Results are cached per video, so each thumbnail is only checked once.
+- Images inside ad containers or from ad domains (`doubleclick`, `googlesyndication`, …) are never touched.
+
+### 🎬 Max video quality (videos and Shorts)
+
+- Picks the best quality the video offers, in this order: `8K → 4K → 1440p → 1080p → 720p → 480p → …`
+- Works on the watch page, the miniplayer, and the **Shorts** player.
+- Applies the quality again if YouTube lowers it, after an ad finishes, and on every new Short you swipe to.
+- Does nothing while an ad is playing.
+
+### ⚡ Built for YouTube's single-page app
+
+- Runs at `document-start`.
+- A `MutationObserver` catches new images and players as you scroll or navigate.
+- Listens for `yt-navigate-finish` and checks again periodically, so Shorts swipes are covered.
+- No dependencies and no data sent anywhere: the only extra request is the `maxresdefault.jpg` check to YouTube's own image server.
 
 ---
 
 ## Installation
 
 ### Requirements
-- A browser extension that runs userscripts:
-  - [Tampermonkey](https://www.tampermonkey.net/) (recommended — Chrome, Firefox, Edge, Safari)
-  - [Violentmonkey](https://violentmonkey.github.io/) (open source alternative)
 
-### Install the Script
+A browser extension that runs userscripts:
+- [Tampermonkey](https://www.tampermonkey.net/) (recommended for Chrome, Firefox, Edge and Safari)
+- [Violentmonkey](https://violentmonkey.github.io/) (open-source alternative)
 
-**Option A — One-click install (easiest)**
+### Option A: One-click install (easiest)
 
-1. Make sure Tampermonkey is installed in your browser
-2. Click the raw file link:  
-   [`youtube-maxres-everything.user.js`](https://raw.githubusercontent.com/Pongki69/youtube-thumbnail-enhancer/main/youtube-maxres-everything.user.js)
-3. Tampermonkey will detect the `.user.js` file and show an install prompt
-4. Click **Install**
+1. Make sure Tampermonkey is installed.
+2. Open the raw script:
+   [`yt-pro-max.user.js`](https://raw.githubusercontent.com/Pongki69/youtube-thumbnail-enhancer/main/yt-pro-max.user.js)
+3. Tampermonkey detects the `.user.js` file and shows an install prompt.
+4. Click **Install**.
 
-> Replace `YOUR_USERNAME` with your actual GitHub username after uploading.
+Tampermonkey will then check this repo for new versions automatically.
 
-**Option B — Manual install**
+### Option B: Manual install
 
-1. Open Tampermonkey → Dashboard → **+** (New Script)
-2. Delete the default template
-3. Paste the contents of `youtube-maxres-everything.user.js`
-4. Press **Ctrl+S** to save
+1. Open Tampermonkey → Dashboard → **+** (New Script).
+2. Delete the default template.
+3. Paste the contents of `yt-pro-max.user.js`.
+4. Press **Ctrl+S** to save.
+
+> **Upgrading from "YouTube MaxRes Everything"?** Disable or delete the old script in the Tampermonkey Dashboard so the two don't run at the same time.
 
 ---
 
-## How It Works
+## How it works
 
 ```
-Page loads / new image appears
+Image added or changed on the page
         ↓
-Script checks if it's a YouTube thumbnail or avatar
-        ↓
-Replaces URL with max-res version
-        ↓
-If image fails to load → falls back to hqdefault.jpg
-If that also fails → restores original URL
-```
+Ad image? ──yes──► leave it alone
+        ↓ no
+Avatar or banner ──► rewrite URL to full size (s0)
+Thumbnail ─────────► check that maxresdefault.jpg exists
+                        ├─ exists  → swap every matching thumbnail on the page
+                        └─ missing → keep the original
 
-The script runs at `document-start` and uses a `MutationObserver` to watch for any images added dynamically as you scroll or navigate YouTube's single-page app.
+Video or Short starts playing / buffering
+        ↓
+Ad playing? ──yes──► wait
+        ↓ no
+Read available quality levels → set the highest one
+```
 
 ---
 
@@ -73,8 +97,27 @@ The script runs at `document-start` and uses a `MutationObserver` to watch for a
 | Edge | ✅ Works |
 | Safari | ✅ Works (with Tampermonkey) |
 
+> Max quality is limited by what the video was uploaded in and what your connection and screen can handle. If a video has no 4K version, you get the best one it has.
+
+---
+
+## Changelog
+
+### v7.0: YT Pro Max
+- Renamed from **YouTube MaxRes Everything** to **YT Pro Max**.
+- **New:** automatically sets the highest playback quality on videos and Shorts.
+- **New:** ad images and ad playback are left alone.
+- Upgrades every Google-hosted YouTube image (avatars, banners, posts), not just thumbnails.
+- Checks that the max-res thumbnail exists before swapping, instead of falling back after an error.
+- Supports more thumbnail types (`sddefault`, `oar2`, `oardefault`, WebP).
+- Runs on all YouTube subdomains, including `m.youtube.com`.
+- Adds auto-update URLs for Tampermonkey.
+
+### v6.0
+- First release: max-res thumbnails and avatars with fallback.
+
 ---
 
 ## License
 
-MIT — free to use, modify, and share.
+MIT: free to use, modify and share.
