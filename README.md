@@ -3,12 +3,12 @@
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/Pongki69/youtube-thumbnail-enhancer/main/yt-pro-max.user.js"><img src="https://img.shields.io/badge/Install-YT%20Pro%20Max-FF0000?style=for-the-badge&logo=tampermonkey&logoColor=white" alt="Install YT Pro Max"></a>
+  <a href="https://raw.githubusercontent.com/Pongki69/youtube-thumbnail-enhancer/main/yt-pro-max.user.js"><img src="https://img.shields.io/badge/Install-YT%20Pro%20Max-E8A7B7?style=for-the-badge&logo=tampermonkey&logoColor=white" alt="Install YT Pro Max"></a>
   <a href="https://www.youtube.com/@Pongki22/videos"><img src="https://img.shields.io/badge/YouTube-@Pongki22-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube channel @Pongki22"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-7.0-red?style=flat-square" alt="Version 7.0">
+  <img src="https://img.shields.io/badge/version-7.0-AE9CCD?style=flat-square" alt="Version 7.0">
   <img src="https://img.shields.io/badge/Tampermonkey-supported-00485B?style=flat-square&logo=tampermonkey&logoColor=white" alt="Tampermonkey">
   <img src="https://img.shields.io/badge/Violentmonkey-supported-1E8E3E?style=flat-square" alt="Violentmonkey">
   <img src="https://img.shields.io/badge/JavaScript-userscript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript">
@@ -16,7 +16,8 @@
 </p>
 
 <p align="center">
-  A userscript that makes YouTube look its best automatically.
+  A userscript that makes YouTube look its best automatically.<br>
+  Made by <a href="https://www.youtube.com/@Pongki22/videos"><img src="assets/avatar.png" alt="" width="18" align="center"> <b>Pongki</b></a>
 </p>
 
 ---
@@ -87,7 +88,7 @@ Picks the best quality the video offers, in this order:
 
 1. Click the button:
 
-   <a href="https://raw.githubusercontent.com/Pongki69/youtube-thumbnail-enhancer/main/yt-pro-max.user.js"><img src="https://img.shields.io/badge/Install-YT%20Pro%20Max-FF0000?style=for-the-badge&logo=tampermonkey&logoColor=white" alt="Install YT Pro Max"></a>
+   <a href="https://raw.githubusercontent.com/Pongki69/youtube-thumbnail-enhancer/main/yt-pro-max.user.js"><img src="https://img.shields.io/badge/Install-YT%20Pro%20Max-E8A7B7?style=for-the-badge&logo=tampermonkey&logoColor=white" alt="Install YT Pro Max"></a>
 
 2. Tampermonkey shows an install prompt.
 3. Click **Install**. Tampermonkey will then check this repo for updates automatically. 🔄
@@ -154,9 +155,32 @@ Read available quality levels → set the highest one
 
 ## 📺 Creator
 
-Made by **Pongki**. Check out the channel for more:
+<p align="center">
+  <a href="https://www.youtube.com/@Pongki22/videos"><img src="assets/avatar.png" alt="Pongki" width="140"></a>
+</p>
 
-<a href="https://www.youtube.com/@Pongki22/videos"><img src="https://img.shields.io/badge/Watch%20on%20YouTube-@Pongki22-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch @Pongki22 on YouTube"></a>
+<h3 align="center">Pongki</h3>
+
+<p align="center">
+  <b>@Pongki22</b> · 🎮 Gaming videos in max quality
+</p>
+
+<p align="center">
+  I mostly play these games, and YT Pro Max was made so they always look their best:
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Genshin%20Impact-F4A9C0?style=flat-square" alt="Genshin Impact">
+  <img src="https://img.shields.io/badge/Zenless%20Zone%20Zero-AE9CCD?style=flat-square" alt="Zenless Zone Zero">
+  <img src="https://img.shields.io/badge/Wuthering%20Waves-9D86D6?style=flat-square" alt="Wuthering Waves">
+  <img src="https://img.shields.io/badge/Honkai%3A%20Star%20Rail-E8A7B7?style=flat-square" alt="Honkai: Star Rail">
+  <img src="https://img.shields.io/badge/and%20more-6E5A8A?style=flat-square" alt="and more">
+</p>
+
+<p align="center">
+  <a href="https://www.youtube.com/@Pongki22/videos"><img src="https://img.shields.io/badge/Watch%20on%20YouTube-@Pongki22-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch @Pongki22 on YouTube"></a>
+  <a href="https://www.youtube.com/@Pongki22/shorts"><img src="https://img.shields.io/badge/Shorts-@Pongki22-E8A7B7?style=for-the-badge&logo=youtubeshorts&logoColor=white" alt="Pongki22 Shorts"></a>
+</p>
 
 ---
 

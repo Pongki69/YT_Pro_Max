@@ -1,23 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-label="YT Pro Max">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0f0f0f"/>
-      <stop offset="1" stop-color="#2a0a0a"/>
+      <stop offset="0" stop-color="#1a1426"/>
+      <stop offset="0.6" stop-color="#2b1f3d"/>
+      <stop offset="1" stop-color="#4a2a44"/>
     </linearGradient>
-    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ff3b3b"/>
-      <stop offset="1" stop-color="#c4000b"/>
+    <linearGradient id="btn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4a9c0"/>
+      <stop offset="1" stop-color="#9d86d6"/>
+    </linearGradient>
+    <linearGradient id="txt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f4a9c0"/>
+      <stop offset="1" stop-color="#b9a4f0"/>
     </linearGradient>
   </defs>
   <rect width="900" height="220" rx="24" fill="url(#bg)"/>
+  <circle cx="820" cy="190" r="120" fill="#e8a7b7" opacity="0.08"/>
+  <circle cx="40" cy="20" r="90" fill="#ae9ccd" opacity="0.10"/>
   <g transform="translate(70 50)">
-    <rect width="168" height="120" rx="30" fill="url(#red)"/>
+    <rect width="168" height="120" rx="30" fill="url(#btn)"/>
     <path d="M66 34 L66 86 L112 60 Z" fill="#fff"/>
   </g>
-  <text x="275" y="118" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="68" font-weight="800" fill="#ffffff">YT Pro <tspan fill="#ff3b3b">Max</tspan></text>
-  <text x="278" y="160" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="24" fill="#bdbdbd">Max-res thumbnails · Max quality videos and Shorts</text>
+  <text x="275" y="118" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="68" font-weight="800" fill="#ffffff">YT Pro <tspan fill="url(#txt)">Max</tspan></text>
+  <text x="278" y="160" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="24" fill="#cfc4e6">Max-res thumbnails · Max quality videos and Shorts</text>
   <g font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700">
-    <rect x="740" y="30" width="122" height="30" rx="15" fill="#ff3b3b"/>
+    <rect x="740" y="30" width="122" height="30" rx="15" fill="url(#btn)"/>
     <text x="801" y="50" text-anchor="middle" fill="#fff">UP TO 8K</text>
   </g>
 </svg>
